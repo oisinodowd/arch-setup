@@ -1,0 +1,264 @@
+# =============================================================================
+# Starship Prompt Configuration — Developer Edition
+# =============================================================================
+# Catppuccin Mocha inspired | Compact & informative
+# =============================================================================
+
+# ─── Appearance ──────────────────────────────────────────────────────────────
+format = """
+$os\
+$username\
+$hostname\
+$directory\
+$git_branch\
+$git_commit\
+$git_state\
+$git_status\
+$fill\
+$kubernetes\
+$docker_context\
+$nodejs\
+$rust\
+$golang\
+$python\
+$php\
+$ruby\
+$java\
+$scala\
+$zig\
+$buf\
+$cobol\
+$daml\
+$elixir\
+$elm\
+$erlang\
+$fennel\
+$haskell\
+$helm\
+$julia\
+$kotlin\
+$lua\
+$nim\
+$nix_shell\
+$ocaml\
+$perl\
+$pulumi\
+$purescript\
+$ragel\
+$rlang\
+$raku\
+$red\
+$swift\
+$terraform\
+$terraform\
+$vagrant\
+$vlang\
+$typst\
+$deno\
+$cmake\
+$aws\
+$gcloud\
+$crystal\
+$custom\
+$cmd_duration\
+$line_break\
+$jobs\
+$battery\
+$time\
+$status\
+$shlvl\
+$character"""
+
+# Disable the default prompt's left prompt
+right_format = ""
+
+# ─── Palette ─────────────────────────────────────────────────────────────────
+palettes = {}
+
+# ─── OS Icon ─────────────────────────────────────────────────────────────────
+[os]
+disabled = false
+style = "bold fg:#cba6f7"
+
+[os.symbols]
+Arch = "  "
+Windows = "  "
+NixOS = "  "
+Ubuntu = "  "
+Fedora = "  "
+Debian = "  "
+Alpine = "  "
+default = "  "
+
+# ─── Username ───────────────────────────────────────────────────────────────
+[username]
+show_always = false
+style_user = "bold fg:#a6e3a1"
+style_root = "bold fg:#f38ba8"
+format = "[$user]($style)"
+
+# ─── Hostname ───────────────────────────────────────────────────────────────
+[hostname]
+ssh_only = true
+format = "@[$hostname](bold fg:#89b4fa) "
+style = "bold fg:#89b4fa"
+
+# ─── Directory ──────────────────────────────────────────────────────────────
+[directory]
+style = "bold fg:#89dceb"
+format = "[$path]($style)[$read_only]($read_only_style) "
+truncation_length = 3
+truncation_symbol = "…/"
+truncate_to_repo = true
+home_symbol = "󰋜 "
+use_os_path_separator = true
+
+# ─── Git Branch ─────────────────────────────────────────────────────────────
+[git_branch]
+style = "bold fg:#cba6f7"
+format = " [$symbol$branch]($style)"
+symbol = " "
+
+# ─── Git Commit ────────────────────────────────────────────────────────────
+[git_commit]
+style = "fg:#f5c2e7"
+format = "[\\($hash$tag\\)]($style) "
+tag_disabled = false
+tag_symbol = "  "
+
+# ─── Git State ──────────────────────────────────────────────────────────────
+[git_state]
+style = "bold fg:#f9e2af"
+format = "[\\($state($progress_current of $progress_total)\\)]($style) "
+rebase = "REBASE"
+merge = "MERGE"
+revert = "REVERT"
+cherry_pick = "CHERRY"
+bisect = "BISECT"
+am = "AM"
+am_rebase = "AMR"
+
+# ─── Git Status ──────────────────────────────────────────────────────────────
+[git_status]
+style = "fg:#a6adc8"
+format = "([$all_status$ahead_behind]($style))"
+conflicted = "🏳"
+ahead = "⇡${count}"
+behind = "⇣${count}"
+diverged = "⇕⇡${ahead_count}⇣${behind_count}"
+up_to_date = ""
+untracked = "${count}"
+stashed = ""
+modified = "${count}"
+staged = "${count}"
+renamed = "${count}"
+deleted = "${count}"
+
+# ─── Fill ────────────────────────────────────────────────────────────────────
+[fill]
+symbol = " "
+
+# ─── Docker Context ─────────────────────────────────────────────────────────
+[docker_context]
+style = "bold fg:#89b4fa"
+format = " [$symbol$context]($style) "
+symbol = " "
+
+# ─── Node.js ─────────────────────────────────────────────────────────────────
+[nodejs]
+style = "bold fg:#a6e3a1"
+format = " via [$symbol($version )]($style)"
+symbol = " "
+detect_files = ["package.json", ".node-version", "pnpm-lock.yaml", "yarn.lock"]
+detect_folders = ["node_modules"]
+
+# ─── Rust ────────────────────────────────────────────────────────────────────
+[rust]
+style = "bold fg:#f5c2e7"
+format = " via [$symbol($version )]($style)"
+symbol = " "
+
+# ─── Go ──────────────────────────────────────────────────────────────────────
+[golang]
+style = "bold fg:#89b4fa"
+format = " via [$symbol($version )]($style)"
+symbol = " "
+
+# ─── Python ──────────────────────────────────────────────────────────────────
+[python]
+style = "bold fg:#f9e2af"
+format = " via [$symbol($version )]($style)"
+symbol = " "
+python_binary = ["python3", "python"]
+
+# ─── Java ────────────────────────────────────────────────────────────────────
+[java]
+style = "bold fg:#f38ba8"
+format = " via [$symbol($version )]($style)"
+symbol = " "
+
+# ─── Command Duration ─────────────────────────────────────────────────────────
+[cmd_duration]
+style = "bold fg:#585b70"
+format = "⏱️ [($duration )]($style)"
+min_time = 2000
+show_milliseconds = false
+show_subseconds = false
+
+# ─── Jobs ────────────────────────────────────────────────────────────────────
+[jobs]
+style = "bold fg:#a6adc8"
+format = " [$symbol$number]($style) "
+symbol = " "
+threshold = 1
+
+# ─── Battery ─────────────────────────────────────────────────────────────────
+[battery]
+full_symbol = " "
+charging_symbol = " "
+discharging_symbol = " "
+format = "[$symbol$percentage]($style) "
+display = [
+    { threshold = 100, style = "bold fg:#a6e3a1" },
+    { threshold = 30, style = "bold fg:#f9e2af" },
+    { threshold = 15, style = "bold fg:#f38ba8" }
+]
+
+# ─── Time ────────────────────────────────────────────────────────────────────
+[time]
+disabled = false
+style = "bold fg:#585b70"
+format = " [$time]($style) "
+time_format = "%H:%M"
+use_12hr = false
+
+# ─── Status (exit code) ──────────────────────────────────────────────────────
+[status]
+style = "bold fg:#f38ba8"
+format = "[$symbol$status_common_meaning]($style) "
+disabled = false
+symbol = "✗ "
+not_executable_symbol = "🚫"
+not_found_symbol = "🔍"
+sigint_symbol = "🧹"
+signal_symbol = "⚡"
+recognize_signal_code = true
+map_symbol = true
+pipestatus = true
+pipestatus_separator = "|"
+
+# ─── Shell Level ─────────────────────────────────────────────────────────────
+[shlvl]
+style = "bold fg:#585b70"
+format = "[$symbol$shlvl]($style) "
+symbol = " "
+threshold = 2
+
+# ─── Character (the prompt symbol) ──────────────────────────────────────────
+[character]
+success_symbol = "[➜](bold fg:#cba6f7)"
+error_symbol = "[➜](bold fg:#f38ba8)"
+vimcmd_symbol = "[❮](bold fg:#a6e3a1)"
+vimcmd_replace_one_symbol = "[❮](bold fg:#f9e2af)"
+vimcmd_replace_symbol = "[❮](bold fg:#f9e2af)"
+vimcmd_visual_symbol = "[❮](bold fg:#89b4fa)"

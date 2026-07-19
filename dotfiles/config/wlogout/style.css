@@ -1,0 +1,70 @@
+/* =============================================================================
+ * Wlogout Styling — Catppuccin Mocha
+ * ============================================================================= */
+
+* {
+    background-image: none;
+    font-family: "JetBrains Mono Nerd Font", monospace;
+    font-size: 24px;
+}
+
+window {
+    background-color: rgba(30, 30, 46, 0.7);
+    backdrop-filter: blur(10px);
+}
+
+button {
+    background-color: rgba(24, 24, 37, 0.9);
+    color: #cdd6f4;
+    border: 2px solid #45475a;
+    border-radius: 16px;
+    margin: 8px;
+    padding: 24px 32px;
+    outline-style: none;
+    transition: all 0.2s ease;
+    min-width: 120px;
+    min-height: 80px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+button:hover {
+    background-color: rgba(203, 166, 247, 0.2);
+    border-color: #cba6f7;
+    transform: scale(1.05);
+}
+
+button:focus {
+    background-color: rgba(203, 166, 247, 0.25);
+    border-color: #cba6f7;
+}
+
+/* Individual button colors on hover */
+#lock:hover {
+    background-color: rgba(137, 180, 250, 0.2);
+    border-color: #89b4fa;
+}
+
+#logout:hover {
+    background-color: rgba(243, 139, 168, 0.2);
+    border-color: #f38ba8;
+}
+
+#suspend:hover {
+    background-color: rgba(249, 226, 175, 0.2);
+    border-color: #f9e2af;
+}
+
+#hibernate:hover {
+    background-color: rgba(166, 227, 161, 0.2);
+    border-color: #a6e3a1;
+}
+
+#shutdown:hover {
+    background-color: rgba(203, 166, 247, 0.2);
+    border-color: #cba6f7;
+}
+
+#reboot:hover {
+    background-color: rgba(245, 194, 231, 0.2);
+    border-color: #f5c2e7;
+}

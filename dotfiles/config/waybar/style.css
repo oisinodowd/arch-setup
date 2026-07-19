@@ -1,0 +1,233 @@
+/* =============================================================================
+ * Waybar Styling — Catppuccin Mocha
+ * =============================================================================
+ * A polished, dark, developer-focused status bar
+ * ============================================================================= */
+
+/* ─── Reset & Base ─────────────────────────────────────────────────────────── */
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrains Mono Nerd Font", "FiraCode Nerd Font", monospace;
+    font-size: 13px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(30, 30, 46, 0.85);
+    border-bottom: 1px solid rgba(69, 71, 90, 0.5);
+    border-radius: 12px;
+    margin: 4px 6px;
+    padding: 0 4px;
+    color: #cdd6f4;
+    transition: background 0.3s ease;
+}
+
+window#waybar.hidden {
+    opacity: 0.2;
+}
+
+/* ─── Left Module ──────────────────────────────────────────────────────────── */
+.modules-left {
+    padding: 0 4px;
+}
+
+.modules-right {
+    padding: 0 4px;
+}
+
+/* ─── All Modules Common ──────────────────────────────────────────────────── */
+.modules-left > widget,
+.modules-center > widget,
+.modules-right > widget {
+    margin: 0 2px;
+}
+
+/* ─── Arch Logo ────────────────────────────────────────────────────────────── */
+#custom-arch {
+    font-size: 18px;
+    color: #cba6f7;
+    padding: 0 8px;
+    margin-right: 4px;
+    text-shadow: 0 0 8px rgba(203, 166, 247, 0.4);
+}
+
+/* ─── Workspaces ───────────────────────────────────────────────────────────── */
+#workspaces {
+    padding: 0 4px;
+}
+
+#workspaces button {
+    padding: 0 6px;
+    margin: 0 2px;
+    background: transparent;
+    color: #585b70;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+}
+
+#workspaces button.active {
+    color: #cba6f7;
+    background: rgba(203, 166, 247, 0.15);
+    min-width: 24px;
+}
+
+#workspaces button.urgent {
+    color: #f38ba8;
+    background: rgba(243, 139, 168, 0.15);
+    animation: urgent-pulse 1s ease infinite;
+}
+
+#workspaces button:hover {
+    background: rgba(203, 166, 247, 0.1);
+    color: #cdd6f4;
+}
+
+/* ─── Window Title ─────────────────────────────────────────────────────────── */
+#window {
+    color: #a6adc8;
+    padding: 0 8px;
+    margin: 0 4px;
+    border-left: 1px solid rgba(69, 71, 90, 0.6);
+    border-right: 1px solid rgba(69, 71, 90, 0.6);
+    font-size: 12px;
+}
+
+window#waybar.empty #window {
+    opacity: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+
+/* ─── Submap Indicator ─────────────────────────────────────────────────────── */
+#submap {
+    color: #f5c2e7;
+    background: rgba(245, 194, 231, 0.1);
+    padding: 0 8px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 11px;
+}
+
+/* ─── Clock ────────────────────────────────────────────────────────────────── */
+#clock {
+    color: #cdd6f4;
+    padding: 0 8px;
+    font-weight: 500;
+}
+
+/* ─── Network ──────────────────────────────────────────────────────────────── */
+#network {
+    color: #a6e3a1;
+    padding: 0 8px;
+}
+
+#network.disconnected {
+    color: #f38ba8;
+}
+
+/* ─── PulseAudio ───────────────────────────────────────────────────────────── */
+#pulseaudio {
+    color: #89dceb;
+    padding: 0 8px;
+}
+
+#pulseaudio.muted {
+    color: #f38ba8;
+}
+
+/* ─── Bluetooth ────────────────────────────────────────────────────────────── */
+#bluetooth {
+    color: #89b4fa;
+    padding: 0 8px;
+}
+
+#bluetooth.disabled {
+    color: #585b70;
+}
+
+#bluetooth.off {
+    color: #585b70;
+}
+
+/* ─── Backlight ────────────────────────────────────────────────────────────── */
+#backlight {
+    color: #f9e2af;
+    padding: 0 8px;
+}
+
+/* ─── Battery ──────────────────────────────────────────────────────────────── */
+#battery {
+    color: #a6e3a1;
+    padding: 0 8px;
+}
+
+#battery.warning {
+    color: #f9e2af;
+}
+
+#battery.critical {
+    color: #f38ba8;
+    animation: battery-urgent 0.8s ease infinite alternate;
+}
+
+#battery.charging {
+    color: #a6e3a1;
+}
+
+/* ─── VPN ──────────────────────────────────────────────────────────────────── */
+#custom-vpn {
+    padding: 0 8px;
+    font-size: 14px;
+}
+
+/* ─── Tray ─────────────────────────────────────────────────────────────────── */
+#tray {
+    padding: 0 4px;
+    margin: 0 2px;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background: rgba(243, 139, 168, 0.1);
+}
+
+#tray > .widget {
+    padding: 0 2px;
+}
+
+/* ─── Notification ─────────────────────────────────────────────────────────── */
+#custom-notification {
+    padding: 0 8px;
+    font-size: 14px;
+}
+
+/* ─── Animations ───────────────────────────────────────────────────────────── */
+@keyframes urgent-pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+@keyframes battery-urgent {
+    0% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+
+/* ─── Tooltips ─────────────────────────────────────────────────────────────── */
+tooltip {
+    background: rgba(30, 30, 46, 0.95);
+    border: 1px solid rgba(69, 71, 90, 0.6);
+    border-radius: 8px;
+    padding: 8px;
+}
+
+tooltip label {
+    color: #cdd6f4;
+    font-size: 12px;
+}

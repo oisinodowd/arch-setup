@@ -1,0 +1,247 @@
+/* =============================================================================
+ * SwayNC Styling — Catppuccin Mocha
+ * ============================================================================= */
+
+* {
+    font-family: "JetBrains Mono Nerd Font", monospace;
+    font-size: 13px;
+}
+
+/* ─── Notification Window ──────────────────────────────────────────────────── */
+.notification-row {
+    outline: none;
+    margin: 2px 8px;
+}
+
+.notification-row:focus,
+.notification-row:hover {
+    background: transparent;
+}
+
+.notification {
+    background: rgba(30, 30, 46, 0.95);
+    border: 1px solid #45475a;
+    border-radius: 12px;
+    margin: 4px 0;
+    padding: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease;
+}
+
+.notification:hover {
+    border-color: #cba6f7;
+}
+
+.notification-content {
+    background: transparent;
+    padding: 0;
+}
+
+/* Close button */
+.close-button {
+    background: rgba(243, 139, 168, 0.2);
+    color: #f38ba8;
+    text-shadow: none;
+    padding: 2px 6px;
+    border-radius: 6px;
+    margin: 4px;
+    border: none;
+}
+
+.close-button:hover {
+    background: rgba(243, 139, 168, 0.4);
+}
+
+/* Notification image */
+.notification-default-action {
+    border-radius: 8px;
+    padding: 4px;
+    margin: 0;
+}
+
+.notification-default-action:hover {
+    background: rgba(203, 166, 247, 0.08);
+}
+
+.image {
+    border-radius: 8px;
+}
+
+/* Summary & Body */
+.summary {
+    color: #cdd6f4;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.body {
+    color: #a6adc8;
+    font-size: 12px;
+}
+
+/* Notification actions */
+.notification-action {
+    background: rgba(69, 71, 90, 0.3);
+    color: #cdd6f4;
+    border: 1px solid #45475a;
+    border-radius: 6px;
+    padding: 4px 12px;
+    margin: 4px;
+}
+
+.notification-action:hover {
+    background: rgba(203, 166, 247, 0.15);
+    border-color: #cba6f7;
+}
+
+/* ─── Control Center ────────────────────────────────────────────────────────── */
+.control-center {
+    background: rgba(24, 24, 37, 0.96);
+    border: 1px solid #45475a;
+    border-radius: 16px;
+    padding: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.control-center-list {
+    background: transparent;
+    padding: 4px;
+}
+
+.control-center-list-placeholder {
+    color: #585b70;
+    font-size: 14px;
+}
+
+/* Widget title */
+.widget-title {
+    color: #cdd6f4;
+    font-weight: bold;
+    font-size: 16px;
+    padding: 8px 4px;
+    margin: 0 0 4px 0;
+}
+
+.widget-title > button {
+    background: rgba(137, 180, 250, 0.15);
+    color: #89b4fa;
+    border: none;
+    border-radius: 8px;
+    padding: 4px 12px;
+}
+
+.widget-title > button:hover {
+    background: rgba(137, 180, 250, 0.3);
+}
+
+/* DND label */
+.widget-dnd {
+    color: #a6adc8;
+    padding: 4px;
+    margin: 4px 0;
+}
+
+.widget-dnd > switch {
+    background: #585b70;
+    border-radius: 12px;
+    padding: 2px;
+}
+
+.widget-dnd > switch:checked {
+    background: #cba6f7;
+}
+
+/* MPRIS widget */
+.widget-mpris {
+    background: rgba(30, 30, 46, 0.6);
+    border-radius: 12px;
+    padding: 12px;
+    margin: 8px 0;
+}
+
+.widget-mpris > box > button {
+    border-radius: 100px;
+}
+
+/* Buttons grid */
+.widget-buttons-grid {
+    padding: 8px 0;
+    margin: 4px 0;
+}
+
+.widget-buttons-grid > button {
+    background: rgba(69, 71, 90, 0.3);
+    color: #cdd6f4;
+    border: 1px solid #45475a;
+    border-radius: 12px;
+    padding: 12px;
+    min-width: 48px;
+    min-height: 48px;
+    font-size: 20px;
+    transition: all 0.2s ease;
+}
+
+.widget-buttons-grid > button:hover {
+    background: rgba(203, 166, 247, 0.15);
+    border-color: #cba6f7;
+}
+
+.widget-buttons-grid > button:active {
+    background: rgba(203, 166, 247, 0.25);
+}
+
+/* Inhibitors */
+.inhibitors {
+    color: #a6adc8;
+    padding: 4px;
+    margin: 4px 0;
+}
+
+.inhibitors > button {
+    background: rgba(243, 139, 168, 0.15);
+    color: #f38ba8;
+    border: none;
+    border-radius: 8px;
+    padding: 4px 12px;
+}
+
+.inhibitors > button:hover {
+    background: rgba(243, 139, 168, 0.3);
+}
+
+/* ─── Scrollbar ────────────────────────────────────────────────────────────── */
+* scrollbar {
+    background: transparent;
+    border: none;
+}
+
+* scrollbar trough {
+    background: #313244;
+    border-radius: 4px;
+    min-width: 4px;
+    min-height: 4px;
+}
+
+* scrollbar slider {
+    background: #585b70;
+    border-radius: 4px;
+    min-width: 4px;
+    min-height: 30px;
+}
+
+* scrollbar slider:hover {
+    background: #cba6f7;
+}
+
+/* ─── Low/High Priority Overrides ────────────────────────────────────────── */
+.low {
+    border-left: 3px solid #89b4fa;
+}
+
+.normal {
+    border-left: 3px solid #a6e3a1;
+}
+
+.critical {
+    border-left: 3px solid #f38ba8;
+}

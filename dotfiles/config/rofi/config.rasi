@@ -1,0 +1,195 @@
+/* =============================================================================
+ * Rofi Configuration — App Launcher
+ * =============================================================================
+ * Catppuccin Mocha | Compact & clean
+ * ============================================================================= */
+
+configuration {
+    modi: "drun,run,window,emoji";
+    icon-theme: "Papirus-Dark";
+    terminal: "kitty";
+    display-drun: "   Apps";
+    display-run: "   Run";
+    display-window: "   Windows";
+    display-emoji: "   Emoji";
+    show-icons: true;
+    icon-size: 24;
+    font: "JetBrains Mono Nerd Font 12";
+    drun-display-format: "{name}";
+    window-format: "{w} · {c} · {t}";
+    border-radius: 12;
+    border: 2;
+    padding: 24;
+    sidebar-mode: false;
+    hover-enabled: true;
+
+    /* Location & size */
+    location: 0;
+    x-offset: 0;
+    y-offset: 0;
+    width: 600;
+    height: 400;
+    fullscreen: false;
+    fixed-num-lines: true;
+    matching: regex;
+    case-sensitive: false;
+    click-to-exit: true;
+}
+
+/* ─── Theme ──────────────────────────────────────────────────────────────────── */
+* {
+    /* Catppuccin Mocha palette */
+    bg-primary:       #1e1e2e;
+    bg-secondary:     #181825;
+    bg-tertiary:      #11111b;
+    fg-primary:       #cdd6f4;
+    fg-secondary:     #bac2de;
+    fg-disabled:      #585b70;
+    accent:           #cba6f7;
+    accent-alt:       #f5c2e7;
+    highlight:        #89b4fa;
+    urgent:           #f38ba8;
+    border-color:     #45475a;
+    background-color: @bg-primary;
+    text-color:       @fg-primary;
+}
+
+window {
+    background-color: @bg-primary;
+    border: 2px;
+    border-color: @border-color;
+    border-radius: 12px;
+}
+
+mainbox {
+    border: 0;
+    padding: 12px;
+    background-color: transparent;
+}
+
+inputbar {
+    background-color: @bg-secondary;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 0 0 8px 0;
+    children: [entry, indicator];
+    spacing: 8;
+}
+
+entry {
+    background-color: transparent;
+    text-color: @fg-primary;
+    placeholder-color: @fg-disabled;
+    placeholder: "Search applications...";
+    font: "JetBrains Mono Nerd Font 13";
+    cursor: "default";
+    vertical-align: 0.5;
+}
+
+indicator {
+    background-color: transparent;
+    text-color: @accent;
+    font: "JetBrains Mono Nerd Font 16";
+}
+
+listview {
+    background-color: transparent;
+    padding: 4px 0;
+    spacing: 2;
+    lines: 10;
+    columns: 1;
+    fixed-height: true;
+    dynamic: true;
+    scrollbar: true;
+    scrollbar-width: 6;
+}
+
+element {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background-color: transparent;
+    text-color: @fg-primary;
+}
+
+element normal active {
+    background-color: transparent;
+    text-color: @fg-primary;
+}
+
+element selected {
+    background-color: rgba(203, 166, 247, 0.15);
+    text-color: @fg-primary;
+    border: 0;
+}
+
+element selected urgent {
+    background-color: rgba(243, 139, 168, 0.15);
+    text-color: @urgent;
+}
+
+element alternate {
+    background-color: transparent;
+}
+
+element-icon {
+    background-color: transparent;
+    size: 24;
+    padding: 0 8px 0 0;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
+
+element-text selected {
+    text-color: @fg-primary;
+}
+
+scrollbar {
+    width: 6px;
+    border: 0;
+    background-color: @bg-secondary;
+    handle-color: @accent;
+    handle-width: 6px;
+    padding: 0;
+}
+
+sidebar {
+    border: 0;
+    background-color: transparent;
+}
+
+button {
+    background-color: @bg-secondary;
+    text-color: @fg-secondary;
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
+button selected {
+    background-color: rgba(203, 166, 247, 0.2);
+    text-color: @accent;
+}
+
+message {
+    background-color: @bg-secondary;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 4px 0;
+}
+
+textbox {
+    background-color: transparent;
+    text-color: @fg-primary;
+    padding: 8px;
+    border-radius: 8px;
+}
+
+error-message {
+    background-color: @bg-primary;
+    padding: 12px;
+    border-radius: 8px;
+    text-color: @urgent;
+}

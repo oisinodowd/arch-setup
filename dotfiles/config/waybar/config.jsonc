@@ -1,0 +1,199 @@
+// =============================================================================
+// Waybar Configuration — Developer Status Bar
+// =============================================================================
+// Catppuccin Mocha theme | Compact & informative
+// =============================================================================
+
+{
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "spacing": 8,
+    "margin-top": 4,
+    "margin-bottom": 0,
+    "margin-left": 6,
+    "margin-right": 6,
+
+    "modules-left": [
+        "custom/arch",
+        "hyprland/workspaces",
+        "hyprland/window"
+    ],
+
+    "modules-center": [
+        "hyprland/submap",
+        "clock"
+    ],
+
+    "modules-right": [
+        "custom/vpn",
+        "network",
+        "pulseaudio",
+        "bluetooth",
+        "backlight",
+        "battery",
+        "tray",
+        "custom/notification"
+    ],
+
+    // ─── Modules Configuration ──────────────────────────────────────────────
+
+    "custom/arch": {
+        "format": "    ",
+        "interval": "once",
+        "tooltip": false
+    },
+
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "on-click": "hyprctl dispatch workspace {id}",
+        "format-icons": {
+            "1": "󰈹",
+            "2": "󰅩",
+            "3": "",
+            "4": "󰙯",
+            "5": "󰓇",
+            "6": "󰘙",
+            "7": "󰈙",
+            "8": "󰘚",
+            "9": "󰘛",
+            "10": "󰘜",
+            "urgent": "",
+            "default": "",
+            "empty": ""
+        },
+        "persistent_workspaces": {
+            "1": [],
+            "2": [],
+            "3": [],
+            "4": [],
+            "5": []
+        }
+    },
+
+    "hyprland/window": {
+        "format": "{}",
+        "separate-outputs": true,
+        "max-length": 60,
+        "rewrite": {
+            "kitty": "   Terminal",
+            "firefox": " 󰈹  Firefox",
+            "code": " 󰨞  VS Code",
+            "Alacritty": "   Terminal",
+            "thunar": " 󰉋  Files"
+        }
+    },
+
+    "clock": {
+        "format": "    {:%I:%M %p}",
+        "format-alt": "    {:%A, %B %d}",
+        "interval": 60,
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "right",
+            "on-scroll": 1,
+            "format": {
+                "months": "<span color='#cba6f7'><b>{}</b></span>",
+                "days": "<span color='#cdd6f4'>{}</span>",
+                "weeks": "<span color='#585b70'><b>W{}</b></span>",
+                "weekdays": "<span color='#a6adc8'><b>{}</b></span>",
+                "today": "<span color='#f5c2e7'><b><u>{}</u></b></span>"
+            }
+        },
+        "actions": {
+            "on-click-right": "mode"
+        }
+    },
+
+    "network": {
+        "format-wifi": "    {essid}",
+        "format-ethernet": "  󰈀  {ipaddr}",
+        "format-disconnected": "  ⚠  Disconnected",
+        "interval": 5,
+        "tooltip-format": "{ifname} via {gwaddr}",
+        "on-click": "nm-connection-editor"
+    },
+
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-bluetooth": "    {volume}%",
+        "format-muted": "    Muted",
+        "format-icons": {
+            "headphones": "  ",
+            "hands-free": "  ",
+            "headset": "  ",
+            "phone": "  ",
+            "portable": "  ",
+            "car": "  ",
+            "default": ["  ", "  ", "  "]
+        },
+        "scroll-step": 5,
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_SINK@ toggle"
+    },
+
+    "bluetooth": {
+        "format": "    {status}",
+        "format-connected": "    {device_alias}",
+        "format-connected-battery": "    {device_alias}  {device_battery_percentage}%",
+        "on-click": "blueman-manager",
+        "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected"
+    },
+
+    "backlight": {
+        "device": "amdgpu_bl0",
+        "format": "    {percent}%",
+        "on-scroll-up": "brightnessctl s 5%+",
+        "on-scroll-down": "brightnessctl s 5%-",
+        "on-click": "brightnessctl s 25%"
+    },
+
+    "battery": {
+        "states": {
+            "warning": 20,
+            "critical": 10
+        },
+        "format": "  {icon}  {capacity}%",
+        "format-charging": "    {capacity}%",
+        "format-plugged": "    {capacity}%",
+        "format-alt": "  {icon}  {time}",
+        "format-icons": ["", "", "", "", ""],
+        "tooltip-format": "{power_summary}"
+    },
+
+    "custom/vpn": {
+        "format": "  {icon}",
+        "format-icons": {
+            "connected": "",
+            "disconnected": ""
+        },
+        "interval": 10,
+        "exec": "if pgrep -x 'openvpn\|wireguard\|mullvad' > /dev/null; then echo 'connected'; else echo 'disconnected'; fi",
+        "return-type": "text"
+    },
+
+    "tray": {
+        "icon-size": 18,
+        "spacing": 8
+    },
+
+    "custom/notification": {
+        "tooltip": true,
+        "format": "  {icon}",
+        "format-icons": {
+            "notification": "<span foreground='#f38ba8'><sup></sup></span>",
+            "none": "",
+            "dnd-notification": "<span foreground='#f38ba8'><sup></sup></span>",
+            "dnd-none": "",
+            "inhibited": "",
+            "dnd-inhibited": "",
+            "alert": "<span foreground='#f38ba8'><sup></sup></span>"
+        },
+        "exec": "swaync-client -swb",
+        "return-type": "json",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    }
+}
